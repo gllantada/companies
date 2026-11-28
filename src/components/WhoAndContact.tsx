@@ -1,6 +1,13 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void
+    gtag?: (...args: unknown[]) => void
+  }
+}
+
 export function WhoAndContact() {
   const { t } = useTranslation()
 
@@ -26,6 +33,11 @@ export function WhoAndContact() {
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:mt-4 md:text-base">{t('who.p1')}</p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:mt-3 md:text-base">{t('who.p2')}</p>
+          <div className="mt-4 flex flex-wrap gap-2 md:mt-6">
+            {['Desarrollo web', 'Automatizaciones', 'Agentes IA', 'WhatsApp', 'Soporte continuo'].map((tag) => (
+              <span key={tag} className="rounded-full border border-border bg-muted px-3 py-1 text-xs text-muted-foreground">{tag}</span>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -87,6 +99,16 @@ function ContactForm() {
       })
 
       if (!res.ok) throw new Error('Failed to send')
+
+      window.fbq?.('track', 'Lead')
+      window.gtag?.('event', 'conversion', {
+        send_to: 'AW-18595853330/s273CO6DssEdEJLomKNF',
+      })
+      window.gtag?.('event', 'generate_lead', {
+        event_category: 'contact',
+        event_label: formData.get('interest'),
+      })
+
       setStatus('sent')
     } catch {
       setStatus('error')
@@ -95,10 +117,27 @@ function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div className="mt-8 text-center">
+      <div className="mt-8 space-y-4 text-center">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-2xl">
+          ✓
+        </div>
         <p className="text-base font-medium text-foreground md:text-lg">
           {t('contact.success')}
         </p>
+        <div className="flex flex-col items-center gap-3 pt-2 sm:flex-row sm:justify-center">
+          <a
+            href="/demos"
+            className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+          >
+            Probá nuestros demos en vivo
+          </a>
+          <a
+            href="/automatizaciones"
+            className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+          >
+            Conocé nuestras automatizaciones
+          </a>
+        </div>
       </div>
     )
   }

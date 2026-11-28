@@ -128,6 +128,9 @@ export function DemoDetailPage({ slug }: { slug: string }) {
   useEffect(() => {
     if (demo) {
       window.fbq?.('track', 'Contact', { content_name: demo.title })
+      window.gtag?.('event', 'conversion', {
+        send_to: 'AW-18595853330/KwIECOmEssEdEJLomKNF',
+      })
       window.gtag?.('event', 'contact', {
         event_category: 'demo',
         event_label: demo.title,

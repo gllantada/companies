@@ -1,7 +1,24 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void
+    gtag?: (...args: unknown[]) => void
+  }
+}
+
 const API_URL = import.meta.env.VITE_LEADS_API_URL || 'http://localhost:8000'
+
+function getUtmParams(): Record<string, string> {
+  const params = new URLSearchParams(window.location.search)
+  const utm: Record<string, string> = {}
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+    const val = params.get(key)
+    if (val) utm[key] = val
+  }
+  return utm
+}
 
 const DIAGNOSIS_KEYS = ['Diagnóstico web gratuito', 'Free web diagnosis']
 
@@ -56,6 +73,11 @@ function ContactForm({ defaultInterest, submitLabel }: { defaultInterest?: strin
   const interests = t('contact.interests', { returnObjects: true }) as string[]
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [interest, setInterest] = useState(defaultInterest || '')
+  const utmRef = useRef<Record<string, string>>({})
+
+  useEffect(() => {
+    utmRef.current = getUtmParams()
+  }, [])
 
   const isDiagnosis = DIAGNOSIS_KEYS.includes(interest)
 
@@ -75,9 +97,20 @@ function ContactForm({ defaultInterest, submitLabel }: { defaultInterest?: strin
           website: formData.get('website') || '',
           interest: formData.get('interest'),
           message: formData.get('message') || '',
+          ...utmRef.current,
         }),
       })
       if (!res.ok) throw new Error('Failed')
+
+      window.fbq?.('track', 'Lead')
+      window.gtag?.('event', 'conversion', {
+        send_to: 'AW-18595853330/s273CO6DssEdEJLomKNF',
+      })
+      window.gtag?.('event', 'generate_lead', {
+        event_category: 'contact',
+        event_label: formData.get('interest'),
+      })
+
       setStatus('sent')
     } catch {
       setStatus('error')
