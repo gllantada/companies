@@ -1,13 +1,21 @@
+import { useEffect } from 'react'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { Link } from 'react-router-dom'
 import { MessageSquare, Car, Stethoscope, ArrowRight, ArrowLeft } from 'lucide-react'
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void
+    gtag?: (...args: unknown[]) => void
+  }
+}
 
 export const demos = [
   {
     slug: 'concesionaria-usados',
     title: 'Concesionario de Autos',
-    description: 'Agente de atencion al cliente para concesionarios de autos usados. Responde consultas, busca vehiculos en el inventario y agenda visitas al local.',
-    highlights: ['Busqueda inteligente de inventario', 'Nunca revela precios', 'Recolecta datos del cliente', 'Comparte ubicacion del local'],
+    description: 'Agente de atención al cliente para concesionarios de autos usados. Responde consultas, busca vehículos en el inventario y agenda visitas al local.',
+    highlights: ['Búsqueda inteligente de inventario', 'Nunca revela precios', 'Recolecta datos del cliente', 'Comparte ubicación del local'],
     icon: Car,
     color: 'bg-amber-500',
     url: 'https://used-cars-chatbot-production.up.railway.app',
@@ -15,8 +23,8 @@ export const demos = [
   {
     slug: 'consultorio-dental',
     title: 'Consultorio Dental',
-    description: 'Recepcionista virtual para consultorios odontologicos. Atiende pacientes por WhatsApp, agenda turnos y maneja cancelaciones de forma natural.',
-    highlights: ['Agenda turnos automaticamente', 'Consulta disponibilidad en tiempo real', 'Manejo de obras sociales', 'Tono calido y profesional'],
+    description: 'Recepcionista virtual para consultorios odontológicos. Atiende pacientes por WhatsApp, agenda turnos y maneja cancelaciones de forma natural.',
+    highlights: ['Agenda turnos automáticamente', 'Consulta disponibilidad en tiempo real', 'Manejo de obras sociales', 'Tono cálido y profesional'],
     icon: Stethoscope,
     color: 'bg-sky-500',
     url: 'https://dental-chatbot-api-production.up.railway.app',
@@ -24,7 +32,11 @@ export const demos = [
 ]
 
 export function DemoListPage() {
-  usePageMeta('Demos', 'Proba nuestros agentes de IA en vivo. Chatbots inteligentes para distintas industrias.')
+  usePageMeta(
+    'Demos — Agentes de IA en vivo',
+    'Probá nuestros agentes de IA en vivo. Chatbots inteligentes para distintas industrias.',
+    'https://companies.devsextension.com/images/og-demos.jpg'
+  )
 
   return (
     <section className="mx-auto max-w-6xl px-4 pt-28 pb-16 md:px-6 md:pt-36 md:pb-24">
@@ -34,11 +46,11 @@ export function DemoListPage() {
           Demos en vivo
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-          Proba nuestros agentes de IA
+          Probá nuestros agentes de IA
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
           Cada demo es un chatbot real funcionando con inteligencia artificial.
-          Escribile como si fueras un cliente y ve como responde.
+          Escribile como si fueras un cliente y vé cómo responde.
         </p>
       </div>
 
@@ -50,7 +62,7 @@ export function DemoListPage() {
 
       <div className="mt-16 rounded-xl border border-border bg-muted p-8 text-center md:p-12">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">
-          Queres uno para tu negocio?
+          ¿Querés uno para tu negocio?
         </h2>
         <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
           Creamos agentes personalizados para cualquier industria. Conectados a WhatsApp, tu sistema de turnos, inventario o lo que necesites.
@@ -112,6 +124,16 @@ export function DemoDetailPage({ slug }: { slug: string }) {
     demo ? `Demo: ${demo.title}` : 'Demo',
     demo?.description || ''
   )
+
+  useEffect(() => {
+    if (demo) {
+      window.fbq?.('track', 'Contact', { content_name: demo.title })
+      window.gtag?.('event', 'contact', {
+        event_category: 'demo',
+        event_label: demo.title,
+      })
+    }
+  }, [demo])
 
   if (!demo) {
     return (
