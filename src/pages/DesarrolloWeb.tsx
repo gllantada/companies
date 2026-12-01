@@ -51,7 +51,7 @@ function WebHero() {
       </div>
       <div className="order-2 md:order-none">
         <img
-          src="/images/web-hero.jpg"
+          src="/images/web-hero.webp"
           alt={t('webDev.hero.alt')}
           width={800}
           height={600}

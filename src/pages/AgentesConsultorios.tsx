@@ -55,7 +55,7 @@ function DentalHero() {
       </div>
       <div className="order-2 md:order-none">
         <img
-          src="/images/dental-hero.jpg"
+          src="/images/dental-hero.webp"
           alt={t('dental.hero.eyebrow')}
           width={1600}
           height={1131}

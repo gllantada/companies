@@ -33,36 +33,35 @@ function AgentsHero() {
   const { t } = useTranslation()
 
   return (
-    <section className="mx-auto grid max-w-6xl gap-6 px-4 pt-24 pb-12 md:grid-cols-[52fr_48fr] md:items-center md:gap-12 md:px-6 md:pt-36 md:pb-24">
-      <div className="order-1 md:order-none">
-        <span className="mb-4 inline-block text-sm font-semibold tracking-widest text-muted-foreground uppercase">
-          {t('agents.hero.eyebrow')}
-        </span>
-        <h1 className="text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">
-          {t('agents.hero.title')}
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground md:mt-6 md:max-w-xl md:text-lg">
-          {t('agents.hero.subtitle')}
-        </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-4 md:mt-8">
-          <a href="#casos" className="inline-flex items-center justify-center rounded-lg bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90">
-            {t('agents.hero.cta')}
-          </a>
-          <a href="#contacto" className="inline-flex items-center justify-center rounded-lg border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted">
-            {t('agents.hero.ctaSecondary')}
-          </a>
+    <section
+      className="relative min-h-[85vh] flex items-center overflow-hidden"
+      style={{
+        backgroundImage: 'url(/images/agents-hero-bg.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center right',
+      }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/30" />
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-24 md:px-6 md:py-32">
+        <div className="max-w-2xl">
+          <span className="mb-4 inline-block text-sm font-semibold tracking-widest text-muted-foreground uppercase">
+            {t('agents.hero.eyebrow')}
+          </span>
+          <h1 className="text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-6xl">
+            {t('agents.hero.title')}
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground md:mt-6 md:max-w-xl md:text-lg">
+            {t('agents.hero.subtitle')}
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-4 md:mt-8">
+            <a href="#casos" className="inline-flex items-center justify-center rounded-lg bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90">
+              {t('agents.hero.cta')}
+            </a>
+            <a href="#contacto" className="inline-flex items-center justify-center rounded-lg border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+              {t('agents.hero.ctaSecondary')}
+            </a>
+          </div>
         </div>
-      </div>
-      <div className="order-2 md:order-none">
-        <img
-          src="/images/agents-hero.jpg"
-          alt={t('agents.hero.eyebrow')}
-          width={1600}
-          height={1131}
-          fetchPriority="high"
-          className="w-full rounded-xl object-cover md:rounded-2xl"
-          style={{ aspectRatio: '4/3' }}
-        />
       </div>
     </section>
   )

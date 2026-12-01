@@ -4,14 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-17Z6B4RWKG"></script>
+    <!-- Google tag (gtag.js) — deferred to improve LCP/TTI -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-17Z6B4RWKG');
       gtag('config', 'AW-18595853330');
+      window.addEventListener('load', function() {
+        var s = document.createElement('script');
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-17Z6B4RWKG';
+        s.async = true;
+        document.head.appendChild(s);
+      });
     </script>
     <meta name="google-site-verification" content="iKgmyYyUtchDphKbba3pqHXZAJWUtJ7KDs0bf7fRtUw" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -26,6 +31,9 @@
     <link rel="canonical" href="https://companies.devsextension.com/" />
     <link rel="alternate" hreflang="es" href="https://companies.devsextension.com/" />
     <link rel="alternate" hreflang="x-default" href="https://companies.devsextension.com/" />
+
+    <!-- Preload hero image for faster LCP -->
+    <link rel="preload" as="image" type="image/webp" href="/images/hero-empresa.webp" />
 
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -189,18 +197,20 @@
 
     <title>Devs Extension — Desarrollo web y automatizaciones para empresas</title>
 
-    <!-- Meta Pixel -->
+    <!-- Meta Pixel — deferred to improve LCP/TTI -->
     <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1168634719306848');
-    fbq('track', 'PageView');
+    window.addEventListener('load', function() {
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1168634719306848');
+      fbq('track', 'PageView');
+    });
     </script>
     <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=1168634719306848&ev=PageView&noscript=1"

@@ -53,7 +53,7 @@ function AutoHero() {
       </div>
       <div className="order-2 md:order-none">
         <img
-          src="/images/auto-hero.jpg"
+          src="/images/auto-hero.webp"
           alt={t('auto.hero.alt')}
           width={800}
           height={600}

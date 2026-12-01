@@ -16,17 +16,17 @@ export function GeoPilarPage() {
       <GeoHero
         eyebrow="DESARROLLO WEB Y AGENTES IA EN PILAR"
         title="Desarrollo web y agentes de IA para empresas en Pilar"
-        subtitle="Somos una empresa de tecnologia ubicada en Pilar, Buenos Aires. Desarrollamos sitios web, aplicaciones a medida y agentes de inteligencia artificial que automatizan la atencion al cliente por WhatsApp. Trabajamos con empresas, consultorios y comercios de Pilar y zona norte."
+        subtitle="Somos una empresa de tecnología ubicada en Pilar, Buenos Aires. Desarrollamos sitios web, aplicaciones a medida y agentes de inteligencia artificial que automatizan la atención al cliente por WhatsApp. Trabajamos con empresas, consultorios y comercios de Pilar y zona norte."
         location="Pilar, Buenos Aires"
-        image="/images/geo-pilar-hero.jpg"
+        image="/images/geo-pilar-hero.webp"
       />
       <LocalServices />
       <Verticals />
       <LocalTrust />
       <ContactSection
         title="Hablemos sobre tu proyecto"
-        subtitle="Estamos en Pilar. Podemos reunirnos para conocer tu negocio y evaluar como ayudarte con tecnologia."
-        cta="Agendar una reunion"
+        subtitle="Estamos en Pilar. Podemos reunirnos para conocer tu negocio y evaluar cómo ayudarte con tecnología."
+        cta="Agendar una reunión"
       />
     </>
   )
@@ -44,9 +44,9 @@ export function GeoZonaNortePage() {
       <GeoHero
         eyebrow="DESARROLLO WEB Y AGENTES IA EN ZONA NORTE"
         title="Desarrollo web y agentes de IA para empresas en zona norte"
-        subtitle="Somos una empresa de tecnologia en Pilar que atiende empresas de toda la zona norte de Buenos Aires: Escobar, Tigre, San Isidro, San Fernando, Vicente Lopez, Campana y alrededores. Desarrollamos sitios web, aplicaciones y agentes de IA para automatizar ventas y atencion al cliente."
+        subtitle="Somos una empresa de tecnología en Pilar que atiende empresas de toda la zona norte de Buenos Aires: Escobar, Tigre, San Isidro, San Fernando, Vicente López, Campana y alrededores. Desarrollamos sitios web, aplicaciones y agentes de IA para automatizar ventas y atención al cliente."
         location="Zona Norte, Buenos Aires"
-        image="/images/geo-zona-norte-hero.jpg"
+        image="/images/geo-zona-norte-hero.webp"
       />
       <LocalServices />
       <ZonaNorteLocalities />
@@ -55,7 +55,7 @@ export function GeoZonaNortePage() {
       <ContactSection
         title="Hablemos sobre tu proyecto"
         subtitle="Estamos en Pilar y atendemos toda la zona norte. Podemos reunirnos para conocer tu negocio."
-        cta="Agendar una reunion"
+        cta="Agendar una reunión"
       />
     </>
   )
@@ -100,7 +100,7 @@ function LocalServices() {
     {
       icon: Bot,
       title: 'Agentes de IA por WhatsApp',
-      description: 'Asistentes conversacionales que atienden consultas, agendan turnos, califican leads y gestionan pedidos automaticamente. Funcionan 24/7.',
+      description: 'Asistentes conversacionales que atienden consultas, agendan turnos, califican leads y gestionan pedidos automáticamente. Funcionan 24/7.',
       link: '/agentes-ia-para-empresas',
     },
     {
@@ -112,7 +112,7 @@ function LocalServices() {
     {
       icon: Zap,
       title: 'Automatizaciones',
-      description: 'Conectamos tus sistemas para que la informacion fluya sin carga manual. CRM, WhatsApp, agenda, facturacion, todo integrado.',
+      description: 'Conectamos tus sistemas para que la información fluya sin carga manual. CRM, WhatsApp, agenda, facturación, todo integrado.',
       link: '/automatizaciones',
     },
   ]
@@ -120,13 +120,13 @@ function LocalServices() {
   return (
     <section id="servicios" className="scroll-reveal mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-20">
       <h2 className="mb-3 text-center text-2xl font-bold text-foreground md:mb-4 md:text-3xl">
-        Que hacemos
+        Qué hacemos
       </h2>
       <p className="mx-auto mb-8 max-w-2xl text-center text-sm text-muted-foreground md:mb-10">
-        Tres servicios para empresas que quieren vender mas, atender mejor y trabajar con menos tareas manuales.
+        Tres servicios para empresas que quieren vender más, atender mejor y trabajar con menos tareas manuales.
       </p>
       <div className="mb-8 overflow-hidden rounded-xl md:mb-10 md:rounded-2xl">
-        <img src="/images/geo-services.jpg" alt="Empresario usando tecnologia en su negocio" width={1600} height={1131} loading="lazy" className="w-full object-cover" style={{ aspectRatio: '16/9', maxHeight: '320px' }} />
+        <img src="/images/geo-services.webp" alt="Empresario usando tecnología en su negocio" width={1600} height={1131} loading="lazy" className="w-full object-cover" style={{ aspectRatio: '16/9', maxHeight: '320px' }} />
       </div>
       <div className="scroll-reveal-stagger grid gap-4 sm:grid-cols-3 md:gap-6">
         {services.map((service, i) => (
@@ -146,18 +146,18 @@ function LocalServices() {
 function Verticals() {
   const verticals = [
     {
-      title: 'Consultorios odontologicos',
-      description: 'Agente de IA que agenda turnos, responde consultas de pacientes y envia recordatorios por WhatsApp.',
+      title: 'Consultorios odontológicos',
+      description: 'Agente de IA que agenda turnos, responde consultas de pacientes y envía recordatorios por WhatsApp.',
       link: '/agentes-ia-consultorios-odontologicos',
     },
     {
       title: 'Concesionarias de autos',
-      description: 'Agente de IA que responde sobre vehiculos, califica compradores y agenda visitas al salon.',
+      description: 'Agente de IA que responde sobre vehículos, califica compradores y agenda visitas al salón.',
       link: '/agentes-ia-concesionarias-autos',
     },
     {
       title: 'Comercios y pymes',
-      description: 'Agente de IA para atencion al cliente, pedidos y cotizaciones automaticas por WhatsApp.',
+      description: 'Agente de IA para atención al cliente, pedidos y cotizaciones automáticas por WhatsApp.',
       link: '/agentes-ia-para-empresas',
     },
   ]
@@ -182,7 +182,7 @@ function Verticals() {
 function ZonaNorteLocalities() {
   const localities = [
     'Pilar', 'Escobar', 'Tigre', 'San Isidro', 'San Fernando',
-    'Vicente Lopez', 'Campana', 'Zarate', 'Pacheco', 'Don Torcuato',
+    'Vicente López', 'Campana', 'Zárate', 'Pacheco', 'Don Torcuato',
     'Nordelta', 'Del Viso', 'Tortuguitas', 'Los Polvorines', 'San Miguel',
   ]
 
@@ -208,10 +208,10 @@ function ZonaNorteLocalities() {
 function LocalTrust() {
   const points = [
     'Empresa radicada en Pilar, Buenos Aires',
-    'Hablas directamente con quien desarrolla tu solucion',
+    'Hablás directamente con quien desarrolla tu solución',
     'Podemos reunirnos presencialmente para conocer tu proyecto',
-    'Soporte continuo despues de la implementacion',
-    'Mas de 50 proyectos entregados para empresas argentinas',
+    'Soporte continuo después de la implementación',
+    'Más de 50 proyectos entregados para empresas argentinas',
   ]
 
   return (
@@ -219,7 +219,7 @@ function LocalTrust() {
       <div className="rounded-xl border border-border bg-card p-5 md:rounded-2xl md:p-10">
         <div className="flex items-center gap-3 mb-6">
           <MapPin className="h-6 w-6 text-foreground" />
-          <h2 className="text-xl font-bold text-foreground md:text-2xl">Por que elegirnos</h2>
+          <h2 className="text-xl font-bold text-foreground md:text-2xl">Por qué elegirnos</h2>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 md:gap-4">
           {points.map((point, i) => (

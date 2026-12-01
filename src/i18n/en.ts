@@ -70,7 +70,7 @@ export const en = {
           'A conversational assistant requests products, quantities, and specifications and logs each request for your team.',
         cta: 'Request a demo',
         interest: 'Orders and quotes',
-        image: '/images/caso-pedidos.jpg',
+        image: '/images/caso-pedidos.webp',
       },
       {
         title: 'Portals and applications',
@@ -79,7 +79,7 @@ export const en = {
           'We build portals, quoting tools, and apps so your customers can check information or manage tasks from your website.',
         cta: 'Ask about a project',
         interest: 'Portal or application',
-        image: '/images/caso-portales.jpg',
+        image: '/images/caso-portales.webp',
       },
       {
         title: 'Sales support',
@@ -88,7 +88,7 @@ export const en = {
           'A conversational assistant answers frequently asked questions, collects customer data, and routes inquiries to the sales team.',
         cta: 'Request a demo',
         interest: 'Sales support',
-        image: '/images/caso-atencion.jpg',
+        image: '/images/caso-atencion.webp',
       },
     ],
   },
@@ -151,7 +151,7 @@ export const en = {
           hover: 'We review your site, identify what needs fixing, and develop the necessary improvements.',
           cta: 'Get a free website analysis',
           interest: 'Free web diagnosis',
-          image: '/images/web-card-mejoras.jpg',
+          image: '/images/web-card-mejoras.webp',
         },
         {
           title: 'Add new features',
@@ -159,7 +159,7 @@ export const en = {
           hover: 'Your customers can complete tasks from the web and your team receives the information ready to process.',
           cta: 'Ask about a project',
           interest: 'New feature',
-          image: '/images/web-card-funcionalidades.jpg',
+          image: '/images/web-card-funcionalidades.webp',
         },
         {
           title: 'Build a custom application',
@@ -167,7 +167,7 @@ export const en = {
           hover: 'We build applications to centralize information, manage requests, and track operations.',
           cta: 'Tell us what you need',
           interest: 'Custom application',
-          image: '/images/web-card-aplicaciones.jpg',
+          image: '/images/web-card-aplicaciones.webp',
         },
       ],
     },
@@ -179,17 +179,17 @@ export const en = {
         {
           title: 'Ordering portal',
           text: 'Your customers select products and quantities. Your team receives organized orders.',
-          image: '/images/web-ejemplo-pedidos.jpg',
+          image: '/images/web-ejemplo-pedidos.webp',
         },
         {
           title: 'Technical quoting tool',
           text: 'Your customers enter dimensions, materials, and quantities to request a quote.',
-          image: '/images/web-ejemplo-cotizador.jpg',
+          image: '/images/web-ejemplo-cotizador.webp',
         },
         {
           title: 'Request management',
           text: 'Log support cases or complaints; assign owners and check each ticket\'s status.',
-          image: '/images/web-ejemplo-solicitudes.jpg',
+          image: '/images/web-ejemplo-solicitudes.webp',
         },
       ],
     },
@@ -220,7 +220,7 @@ export const en = {
           hover: 'This conversational assistant answers FAQs, collects prospect data, and routes inquiries that need sales intervention.',
           cta: 'Request a demo',
           interest: 'Sales support',
-          image: '/images/auto-card-atencion.jpg',
+          image: '/images/auto-card-atencion.webp',
         },
         {
           title: 'Orders and quotes',
@@ -228,7 +228,7 @@ export const en = {
           hover: 'This conversational assistant checks products, quantities, and specifications, requests missing data, and logs the request for the team.',
           cta: 'Request a demo',
           interest: 'Orders and quotes',
-          image: '/images/auto-card-pedidos.jpg',
+          image: '/images/auto-card-pedidos.webp',
         },
         {
           title: 'Service requests',
@@ -236,7 +236,7 @@ export const en = {
           hover: 'This conversational assistant receives support cases, logs incidents, and routes them to the right person.',
           cta: 'Ask about automation',
           interest: 'Service requests',
-          image: '/images/auto-card-servicios.jpg',
+          image: '/images/auto-card-servicios.webp',
         },
         {
           title: 'Order tracking',
@@ -244,7 +244,7 @@ export const en = {
           hover: 'This conversational assistant checks available statuses in your systems and answers questions about orders, deliveries, or ongoing services.',
           cta: 'Ask about automation',
           interest: 'Order tracking',
-          image: '/images/auto-card-seguimiento.jpg',
+          image: '/images/auto-card-seguimiento.webp',
         },
         {
           title: 'Appointments and visits',
@@ -252,7 +252,7 @@ export const en = {
           hover: 'This conversational assistant checks availability, organizes booking requests, and sends confirmations or reminders based on your business rules.',
           cta: 'Ask about automation',
           interest: 'Appointments and visits',
-          image: '/images/auto-card-agenda.jpg',
+          image: '/images/auto-card-agenda.webp',
         },
         {
           title: 'Data integration',
@@ -260,7 +260,7 @@ export const en = {
           hover: 'We automate data logging and transfer between forms, spreadsheets, and systems based on available integrations.',
           cta: 'Ask about automation',
           interest: 'Integrations',
-          image: '/images/auto-card-integraciones.jpg',
+          image: '/images/auto-card-integraciones.webp',
         },
       ],
     },

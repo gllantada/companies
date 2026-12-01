@@ -32,7 +32,7 @@ export function Hero() {
 
       <div className="order-2 md:order-none">
         <img
-          src="/images/hero-empresa.jpg"
+          src="/images/hero-empresa.webp"
           alt="Equipo trabajando en soluciones web para empresas"
           width={800}
           height={600}

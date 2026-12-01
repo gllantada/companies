@@ -81,7 +81,7 @@ export function Services() {
 
       <div className="scroll-reveal-stagger grid gap-4 md:grid-cols-2 md:gap-6">
         <ServiceCard
-          image="/images/servicio-desarrollo.jpg"
+          image="/images/servicio-desarrollo.webp"
           label={t('services.development.label')}
           tagline={t('services.development.tagline')}
           hoverText={t('services.development.hover')}
@@ -91,7 +91,7 @@ export function Services() {
           href="/desarrollo-web"
         />
         <ServiceCard
-          image="/images/servicio-automatizacion.jpg"
+          image="/images/servicio-automatizacion.webp"
           label={t('services.automation.label')}
           tagline={t('services.automation.tagline')}
           hoverText={t('services.automation.hover')}

@@ -17,7 +17,7 @@ export function WhoAndContact() {
       <div className="scroll-reveal grid items-center gap-8 md:grid-cols-[45fr_55fr] md:gap-16">
         <div>
           <img
-            src="/images/gonzalo-devsextension.jpg"
+            src="/images/gonzalo-devsextension.webp"
             alt="Gonzalo Llantada, desarrollador en Devs Extension"
             width={600}
             height={450}

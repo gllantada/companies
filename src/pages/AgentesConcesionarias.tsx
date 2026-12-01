@@ -55,7 +55,7 @@ function CarsHero() {
       </div>
       <div className="order-2 md:order-none">
         <img
-          src="/images/cars-hero.jpg"
+          src="/images/cars-hero.webp"
           alt={t('cars.hero.eyebrow')}
           width={1600}
           height={1131}
