@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { trackWhatsAppClick } from '../lib/tracking'
 
 const WHATSAPP_URL = 'https://wa.me/5491177434176?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20sus%20servicios'
 
@@ -19,6 +20,7 @@ export function ChatWidget() {
   const handleBubbleClick = () => {
     setShowBubble(false)
     setBubbleDismissed(true)
+    trackWhatsAppClick('burbuja')
     window.open(WHATSAPP_URL, '_blank', 'noopener')
   }
 
@@ -54,6 +56,7 @@ export function ChatWidget() {
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackWhatsAppClick('boton_flotante')}
         className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 sm:right-6"
         aria-label="Contactar por WhatsApp"
         style={!showBubble && !bubbleDismissed ? { animation: 'chatPulse 2s ease-in-out infinite' } : undefined}

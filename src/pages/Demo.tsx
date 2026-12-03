@@ -127,7 +127,8 @@ export function DemoDetailPage({ slug }: { slug: string }) {
 
   useEffect(() => {
     if (demo) {
-      window.fbq?.('track', 'Contact', { content_name: demo.title })
+      // Ver una demo es interés, no contacto: "Contact" queda solo para el clic a WhatsApp.
+      window.fbq?.('track', 'ViewContent', { content_name: demo.title, content_category: 'demo' })
       window.gtag?.('event', 'conversion', {
         send_to: 'AW-18595853330/KwIECOmEssEdEJLomKNF',
       })

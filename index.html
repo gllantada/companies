@@ -197,20 +197,21 @@
 
     <title>Devs Extension — Desarrollo web y automatizaciones para empresas</title>
 
-    <!-- Meta Pixel — deferred to improve LCP/TTI -->
+    <!-- Meta Pixel: la cola existe desde el inicio (no se pierden eventos);
+         el script pesado se sigue cargando en 'load' para no afectar LCP/TTI -->
     <script>
-    window.addEventListener('load', function() {
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};
       if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
+      n.queue=[]}(window);
       fbq('init', '1168634719306848');
       fbq('track', 'PageView');
-    });
+      window.addEventListener('load', function() {
+        var t = document.createElement('script');
+        t.async = true;
+        t.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        document.head.appendChild(t);
+      });
     </script>
     <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=1168634719306848&ev=PageView&noscript=1"
