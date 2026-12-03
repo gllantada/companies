@@ -4,8 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 
 export function Navbar() {
-  const { t, i18n } = useTranslation()
-  const current = i18n.language?.startsWith('es') ? 'es' : 'en'
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const location = useLocation()
   const isHome = location.pathname === '/'
@@ -56,33 +55,6 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex gap-1 rounded-lg border border-border bg-card p-0.5">
-            <button
-              onClick={() => i18n.changeLanguage('en')}
-              aria-pressed={current === 'en'}
-              aria-label="English"
-              className={`rounded-md px-2 py-1 text-xs font-medium transition-colors ${
-                current === 'en'
-                  ? 'bg-foreground text-background'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              EN
-            </button>
-            <button
-              onClick={() => i18n.changeLanguage('es')}
-              aria-pressed={current === 'es'}
-              aria-label="Español"
-              className={`rounded-md px-2 py-1 text-xs font-medium transition-colors ${
-                current === 'es'
-                  ? 'bg-foreground text-background'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              ES
-            </button>
-          </div>
-
           <button
             onClick={() => setOpen(!open)}
             className="ml-1 rounded-lg p-2 text-foreground md:hidden"
