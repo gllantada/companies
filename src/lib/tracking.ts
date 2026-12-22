@@ -10,7 +10,7 @@ declare global {
  * Queda en null hasta crear la acción de conversión en Google Ads: mientras tanto
  * solo se envía el evento de GA4 y el de Meta.
  */
-const GOOGLE_ADS_WHATSAPP_SEND_TO: string | null = null
+const GOOGLE_ADS_WHATSAPP_SEND_TO: string | null = 'AW-18595853330/QLNFCLDYmdIdEJLomKNF'
 
 export type WhatsAppClickSource = 'boton_flotante' | 'burbuja'
 
