@@ -1,33 +1,52 @@
 import { useEffect } from 'react'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { Link } from 'react-router-dom'
-import { MessageSquare, Car, Stethoscope, ArrowRight, ArrowLeft } from 'lucide-react'
-
-declare global {
-  interface Window {
-    fbq?: (...args: unknown[]) => void
-    gtag?: (...args: unknown[]) => void
-  }
-}
+import { Car, Stethoscope, Building2, ArrowRight, ArrowLeft } from 'lucide-react'
+import { useScrollReveal } from '../hooks/useScrollReveal'
+import { trackWhatsAppClick } from '../lib/tracking'
 
 export const demos = [
   {
     slug: 'concesionaria-usados',
-    title: 'Concesionario de Autos',
-    description: 'Agente de atención al cliente para concesionarios de autos usados. Responde consultas, busca vehículos en el inventario y agenda visitas al local.',
-    highlights: ['Búsqueda inteligente de inventario', 'Nunca revela precios', 'Recolecta datos del cliente', 'Comparte ubicación del local'],
+    title: 'Concesionaria de autos',
+    label: 'Atención comercial',
     icon: Car,
     color: 'bg-amber-500',
     url: 'https://used-cars-chatbot-production.up.railway.app',
+    chat: [
+      { from: 'user', text: 'Busco una camioneta SUV automática' },
+      { from: 'bot', text: 'Tenemos varias opciones! Te cuento las que hay disponibles en SUV automáticas...' },
+      { from: 'user', text: '¿Qué precio tiene la Tracker?' },
+      { from: 'bot', text: 'Los valores los charlamos presencialmente. ¿Querés agendar una visita al salón?' },
+    ],
   },
   {
     slug: 'consultorio-dental',
-    title: 'Consultorio Dental',
-    description: 'Recepcionista virtual para consultorios odontológicos. Atiende pacientes por WhatsApp, agenda turnos y maneja cancelaciones de forma natural.',
-    highlights: ['Agenda turnos automáticamente', 'Consulta disponibilidad en tiempo real', 'Manejo de obras sociales', 'Tono cálido y profesional'],
+    title: 'Consultorio dental',
+    label: 'Recepcionista virtual',
     icon: Stethoscope,
     color: 'bg-sky-500',
     url: 'https://dental-chatbot-api-production.up.railway.app',
+    chat: [
+      { from: 'user', text: 'Necesito un turno para limpieza' },
+      { from: 'bot', text: 'Tenemos turnos esta semana. ¿Te queda mejor martes 10:00 o jueves 16:30?' },
+      { from: 'user', text: 'El jueves me viene bien' },
+      { from: 'bot', text: 'Perfecto, quedás agendado jueves 16:30. ¿Tenés obra social?' },
+    ],
+  },
+  {
+    slug: 'inmobiliaria',
+    title: 'Inmobiliaria',
+    label: 'Asesor de propiedades',
+    icon: Building2,
+    color: 'bg-emerald-500',
+    url: 'https://real-estate-demo-production-7bd84f60.up.railway.app',
+    chat: [
+      { from: 'user', text: 'Busco un 2 ambientes en Palermo' },
+      { from: 'bot', text: 'Tengo opciones! Un 2amb en Palermo Hollywood, 50m2, USD 650/mes con balcón terraza.' },
+      { from: 'user', text: '¿Tiene expensas?' },
+      { from: 'bot', text: '$90.000 de expensas. ¿Querés coordinar una visita?' },
+    ],
   },
 ]
 
@@ -37,83 +56,87 @@ export function DemoListPage() {
     'Probá nuestros agentes de IA en vivo. Chatbots inteligentes para distintas industrias.',
     'https://companies.devsextension.com/images/og-demos.jpg'
   )
+  useScrollReveal()
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-28 pb-16 md:px-6 md:pt-36 md:pb-24">
-      <div className="mb-12 text-center md:mb-16">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-muted px-4 py-1.5 text-sm text-muted-foreground">
-          <MessageSquare size={14} />
-          Demos en vivo
-        </div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-          Probá nuestros agentes de IA
+    <div className="demo-page">
+      {/* Hero — Banner posture: compact head, demos visible at 1280×800 */}
+      <section className="mx-auto max-w-[1312px] px-6 pt-28 md:px-16 md:pt-36">
+        <h1 className="demo-display" style={{ textWrap: 'balance' }}>
+          Probalos en vivo
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-          Cada demo es un chatbot real funcionando con inteligencia artificial.
-          Escribile como si fueras un cliente y vé cómo responde.
+        <p className="mt-4 max-w-[50ch] text-base leading-relaxed text-muted-foreground" style={{ textWrap: 'pretty' }}>
+          Agentes de IA reales que buscan en inventarios, agendan turnos y responden consultas. Escribiles como si fueras un cliente.
         </p>
-      </div>
+      </section>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {demos.map((demo) => (
-          <DemoCard key={demo.slug} demo={demo} />
-        ))}
-      </div>
+      {/* Demos — 3 structured panels, the page body */}
+      <section className="scroll-reveal mx-auto max-w-[1312px] px-6 pt-12 pb-20 md:px-16 md:pt-16 md:pb-28">
+        <div className="scroll-reveal-stagger grid gap-5 md:grid-cols-3">
+          {demos.map((demo) => (
+            <DemoCard key={demo.slug} demo={demo} />
+          ))}
+        </div>
+      </section>
 
-      <div className="mt-16 rounded-xl border border-border bg-muted p-8 text-center md:p-12">
-        <h2 className="text-xl font-bold text-foreground md:text-2xl">
-          ¿Querés uno para tu negocio?
-        </h2>
-        <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-          Creamos agentes personalizados para cualquier industria. Conectados a WhatsApp, tu sistema de turnos, inventario o lo que necesites.
-        </p>
-        <a
-          href="/#contacto"
-          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
-        >
-          Hablemos
-          <ArrowRight size={16} />
-        </a>
-      </div>
-    </section>
+      {/* CTA band — ink surface for authority */}
+      <section className="demo-band-ink">
+        <div className="mx-auto flex max-w-[1312px] flex-col items-start gap-6 px-6 py-16 sm:flex-row sm:items-center sm:justify-between md:px-16 md:py-20">
+          <div>
+            <h2 className="text-xl font-bold md:text-2xl" style={{ textWrap: 'balance' }}>
+              ¿Querés uno para tu negocio?
+            </h2>
+            <p className="mt-2 max-w-[45ch] text-sm leading-relaxed opacity-70" style={{ textWrap: 'pretty' }}>
+              Lo adaptamos a tu industria. Conectado a WhatsApp, tu sistema de turnos, inventario o lo que necesites.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/5491177434176?text=Hola%2C%20vi%20las%20demos%20y%20quiero%20saber%20m%C3%A1s"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick('demos_cta')}
+            className="demo-btn-on-ink"
+          >
+            Escribinos por WhatsApp
+          </a>
+        </div>
+      </section>
+    </div>
   )
 }
 
 function DemoCard({ demo }: { demo: typeof demos[number] }) {
-  const Icon = demo.icon
-
   return (
-    <div className="group flex flex-col rounded-xl border border-border bg-card p-6 transition-shadow hover:shadow-lg md:p-8">
-      <div className="mb-4 flex items-center gap-3">
-        <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${demo.color} text-white`}>
-          <Icon size={20} />
-        </div>
-        <h3 className="text-lg font-bold text-foreground md:text-xl">{demo.title}</h3>
+    <Link
+      to={`/demos/${demo.slug}`}
+      className="demo-panel group"
+    >
+      {/* Panel header — industry accent + label */}
+      <div className="flex items-center gap-3 border-b border-border px-5 py-3">
+        <span className={`inline-block h-2.5 w-2.5 shrink-0 rounded-sm ${demo.color}`} />
+        <span className="text-sm font-semibold text-foreground">{demo.title}</span>
+        <span className="ml-auto text-xs text-muted-foreground">{demo.label}</span>
       </div>
 
-      <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
-        {demo.description}
-      </p>
-
-      <ul className="mb-6 space-y-2">
-        {demo.highlights.map((h) => (
-          <li key={h} className="flex items-start gap-2 text-sm text-foreground">
-            <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-foreground/40" />
-            {h}
-          </li>
+      {/* Chat conversation — the signature */}
+      <div className="flex flex-1 flex-col gap-3 px-5 py-5">
+        {demo.chat.map((msg, i) => (
+          <div key={i} className={`flex ${msg.from === 'user' ? 'justify-end' : 'justify-start'}`}>
+            <p className={`demo-bubble ${msg.from === 'user' ? 'demo-bubble--user' : 'demo-bubble--bot'}`}>
+              {msg.text}
+            </p>
+          </div>
         ))}
-      </ul>
-
-      <div className="mt-auto">
-        <Link
-          to={`/demos/${demo.slug}`}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
-        >
-          Probar demo
-          <ArrowRight size={16} />
-        </Link>
       </div>
-    </div>
+
+      {/* Panel footer — the action */}
+      <div className="flex items-center justify-between border-t border-border px-5 py-3.5">
+        <span className="text-xs font-medium text-muted-foreground transition-colors duration-150 group-hover:text-foreground">
+          Probar demo
+        </span>
+        <ArrowRight size={14} className="text-muted-foreground transition-transform duration-150 group-hover:translate-x-1 group-hover:text-foreground" />
+      </div>
+    </Link>
   )
 }
 
@@ -122,17 +145,13 @@ export function DemoDetailPage({ slug }: { slug: string }) {
 
   usePageMeta(
     demo ? `Demo: ${demo.title}` : 'Demo',
-    demo?.description || ''
+    demo?.label || ''
   )
 
   useEffect(() => {
     if (demo) {
-      // Ver una demo es interés, no contacto: "Contact" queda solo para el clic a WhatsApp.
       window.fbq?.('track', 'ViewContent', { content_name: demo.title, content_category: 'demo' })
-      window.gtag?.('event', 'conversion', {
-        send_to: 'AW-18595853330/KwIECOmEssEdEJLomKNF',
-      })
-      window.gtag?.('event', 'contact', {
+      window.gtag?.('event', 'demo_view', {
         event_category: 'demo',
         event_label: demo.title,
       })
@@ -161,7 +180,7 @@ export function DemoDetailPage({ slug }: { slug: string }) {
           <span className="hidden sm:inline">Demos</span>
         </Link>
         <div className="h-5 w-px bg-border" />
-        <div className={`flex h-7 w-7 items-center justify-center rounded-md ${demo.color} text-white`}>
+        <div className={`flex h-7 w-7 items-center justify-center rounded-md text-white ${demo.color}`}>
           <Icon size={14} />
         </div>
         <span className="text-sm font-medium text-foreground">{demo.title}</span>

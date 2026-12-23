@@ -1,12 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-
-declare global {
-  interface Window {
-    fbq?: (...args: unknown[]) => void
-    gtag?: (...args: unknown[]) => void
-  }
-}
+import { trackLeadForm } from '../lib/tracking'
 
 const API_URL = import.meta.env.VITE_LEADS_API_URL || 'http://localhost:8000'
 
@@ -74,6 +68,7 @@ function ContactForm({ defaultInterest, submitLabel }: { defaultInterest?: strin
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [interest, setInterest] = useState(defaultInterest || '')
   const utmRef = useRef<Record<string, string>>({})
+  const submittingRef = useRef(false)
 
   useEffect(() => {
     utmRef.current = getUtmParams()
@@ -83,6 +78,8 @@ function ContactForm({ defaultInterest, submitLabel }: { defaultInterest?: strin
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (submittingRef.current) return
+    submittingRef.current = true
     setStatus('sending')
     const formData = new FormData(e.currentTarget)
 
@@ -102,17 +99,11 @@ function ContactForm({ defaultInterest, submitLabel }: { defaultInterest?: strin
       })
       if (!res.ok) throw new Error('Failed')
 
-      window.fbq?.('track', 'Lead')
-      window.gtag?.('event', 'conversion', {
-        send_to: 'AW-18595853330/s273CO6DssEdEJLomKNF',
-      })
-      window.gtag?.('event', 'generate_lead', {
-        event_category: 'contact',
-        event_label: formData.get('interest'),
-      })
+      trackLeadForm(formData.get('interest') as string)
 
       setStatus('sent')
     } catch {
+      submittingRef.current = false
       setStatus('error')
     }
   }

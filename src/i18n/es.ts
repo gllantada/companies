@@ -120,6 +120,7 @@ export const es = {
       'Atención comercial',
       'Diagnóstico web gratuito',
       'Agente IA para consultorio dental',
+      'Agente IA para consultorio médico',
       'Agente IA para concesionaria',
       'Agente IA para empresa',
       'Otro',
@@ -375,6 +376,94 @@ export const es = {
       subtitle: 'Contanos cómo trabaja tu consultorio hoy y te mostramos cómo un agente de IA puede ayudarte a atender mejor sin sumar personal.',
       cta: 'Solicitar una demo gratuita',
       interest: 'Agente IA para consultorio dental',
+    },
+  },
+  medical: {
+    meta: {
+      title: 'Agente de IA para Consultorios Médicos',
+      description: 'Automatizá la atención de tu consultorio médico con un agente de IA que responde consultas, agenda turnos y confirma citas por WhatsApp, 24/7.',
+    },
+    hero: {
+      eyebrow: 'AGENTE IA PARA CONSULTORIOS MÉDICOS',
+      title: 'Tu consultorio médico atendiendo consultas y agendando turnos las 24 horas.',
+      subtitle: 'Un agente de inteligencia artificial que responde preguntas de pacientes, coordina turnos disponibles y envía recordatorios por WhatsApp. Sin que tu equipo tenga que atender cada mensaje.',
+      cta: 'Ver cómo funciona',
+      ctaSecondary: 'Solicitar una demo',
+    },
+    problems: {
+      title: '¿Te pasa esto en tu consultorio?',
+      subtitle: 'Son problemas comunes en consultorios médicos que atienden por WhatsApp o redes sociales.',
+      items: [
+        {
+          icon: 'Clock',
+          title: 'Turnos perdidos por falta de confirmación',
+          description: 'Los pacientes no confirman y los turnos quedan vacíos. Tu equipo pierde tiempo llamando para reconfirmar.',
+        },
+        {
+          icon: 'MessageCircle',
+          title: 'Mensajes que se acumulan sin respuesta',
+          description: 'Consultas por WhatsApp e Instagram que llegan fuera de horario o durante la atención y no se responden a tiempo.',
+        },
+        {
+          icon: 'Users',
+          title: 'Tu recepción dedica tiempo a tareas repetitivas',
+          description: 'Responder las mismas preguntas sobre horarios, obras sociales y especialidades ocupa tiempo que podría destinarse a la atención presencial.',
+        },
+        {
+          icon: 'CalendarCheck',
+          title: 'Agenda desordenada o con huecos',
+          description: 'Sin un sistema automatizado, la agenda tiene huecos y reprogramaciones que afectan la productividad del consultorio.',
+        },
+      ],
+    },
+    solution: {
+      title: 'Un agente de IA que trabaja como tu mejor recepcionista',
+      description: 'Configuramos un asistente conversacional con inteligencia artificial que conoce tu consultorio, tus horarios, tus especialidades y tus reglas. Responde por WhatsApp como si fuera parte de tu equipo.',
+      features: [
+        'Responde consultas sobre especialidades, precios y obras sociales',
+        'Agenda turnos según la disponibilidad real del consultorio',
+        'Envía recordatorios y confirmaciones automáticas',
+        'Deriva urgencias o consultas complejas a tu equipo',
+        'Funciona las 24 horas, los 7 días de la semana',
+        'Se integra con tu sistema de gestión actual',
+      ],
+    },
+    demo: {
+      title: 'Así atiende tu agente de IA a un paciente',
+      subtitle: 'El asistente responde la consulta, verifica disponibilidad y deja el turno agendado sin intervención manual.',
+      chatLabel: 'Conversación por WhatsApp · Ejemplo',
+      recordLabel: 'Turno registrado',
+      conversation: [
+        { role: 'patient', text: 'Hola, necesito sacar turno con un clínico' },
+        { role: 'assistant', text: 'Hola! Tenemos turnos disponibles esta semana con el Dr. Martínez. ¿Te queda mejor miércoles a las 9:00 o viernes a las 17:00?' },
+        { role: 'patient', text: 'El viernes a las 17:00 me viene bien' },
+        { role: 'assistant', text: 'Perfecto, quedó agendado el viernes a las 17:00 con el Dr. Martínez, consulta de clínica médica. Te voy a enviar un recordatorio el día anterior. ¿Tenés obra social?' },
+        { role: 'patient', text: 'Sí, tengo Swiss Medical' },
+        { role: 'assistant', text: 'Genial, Swiss Medical tiene cobertura para consultas de clínica. Recordá traer la credencial y una orden si la tenés. ¡Te esperamos!' },
+      ],
+      record: {
+        'Paciente': 'Nuevo paciente',
+        'Especialidad': 'Clínica médica',
+        'Profesional': 'Dr. Martínez',
+        'Fecha': 'Viernes 17:00',
+        'Obra social': 'Swiss Medical',
+        'Recordatorio': 'Programado',
+        'Estado': 'Confirmado',
+      },
+    },
+    benefits: {
+      title: 'Resultados que ven nuestros clientes',
+      items: [
+        { metric: '80%', label: 'Menos mensajes sin responder' },
+        { metric: '24/7', label: 'Atención disponible todo el día' },
+        { metric: '3x', label: 'Más turnos agendados por semana' },
+      ],
+    },
+    close: {
+      title: '¿Querés que tu consultorio atienda consultas y agende turnos automáticamente?',
+      subtitle: 'Contanos cómo trabaja tu consultorio hoy y te mostramos cómo un agente de IA puede ayudarte a atender mejor sin sumar personal.',
+      cta: 'Solicitar una demo gratuita',
+      interest: 'Agente IA para consultorio médico',
     },
   },
   cars: {

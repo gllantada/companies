@@ -120,6 +120,7 @@ export const en = {
       'Sales support',
       'Free web diagnosis',
       'AI agent for dental clinic',
+      'AI agent for medical clinic',
       'AI agent for dealership',
       'AI agent for business',
       'Other',
@@ -375,6 +376,94 @@ export const en = {
       subtitle: 'Tell us how your clinic works today and we\'ll show you how an AI agent can help you serve patients better without adding staff.',
       cta: 'Request a free demo',
       interest: 'AI agent for dental clinic',
+    },
+  },
+  medical: {
+    meta: {
+      title: 'AI Agent for Medical Clinics',
+      description: 'Automate your medical clinic with an AI agent that answers patient inquiries, schedules appointments, and sends reminders via WhatsApp, 24/7.',
+    },
+    hero: {
+      eyebrow: 'AI AGENT FOR MEDICAL CLINICS',
+      title: 'Your medical clinic answering inquiries and scheduling appointments 24/7.',
+      subtitle: 'An AI agent that answers patient questions, coordinates available appointments, and sends reminders via WhatsApp. Without your team having to handle every message.',
+      cta: 'See how it works',
+      ctaSecondary: 'Request a demo',
+    },
+    problems: {
+      title: 'Does this happen at your clinic?',
+      subtitle: 'Common problems in medical clinics that handle inquiries via WhatsApp or social media.',
+      items: [
+        {
+          icon: 'Clock',
+          title: 'Missed appointments due to no confirmation',
+          description: 'Patients don\'t confirm and slots go empty. Your team wastes time calling to reconfirm.',
+        },
+        {
+          icon: 'MessageCircle',
+          title: 'Messages piling up without a response',
+          description: 'WhatsApp and Instagram inquiries that arrive after hours or during appointments and don\'t get answered in time.',
+        },
+        {
+          icon: 'Users',
+          title: 'Your front desk spends time on repetitive tasks',
+          description: 'Answering the same questions about hours, insurance, and specialties takes time away from in-person care.',
+        },
+        {
+          icon: 'CalendarCheck',
+          title: 'Disorganized schedule with gaps',
+          description: 'Without an automated system, the schedule has gaps and reschedules that affect the clinic\'s productivity.',
+        },
+      ],
+    },
+    solution: {
+      title: 'An AI agent that works like your best receptionist',
+      description: 'We set up a conversational AI assistant that knows your clinic, your hours, your specialties, and your rules. It responds via WhatsApp as if it were part of your team.',
+      features: [
+        'Answers inquiries about specialties, prices, and insurance',
+        'Schedules appointments based on real clinic availability',
+        'Sends automatic reminders and confirmations',
+        'Routes emergencies or complex inquiries to your team',
+        'Works 24 hours a day, 7 days a week',
+        'Integrates with your current management system',
+      ],
+    },
+    demo: {
+      title: 'This is how your AI agent handles a patient',
+      subtitle: 'The assistant answers the inquiry, checks availability, and books the appointment without manual intervention.',
+      chatLabel: 'WhatsApp conversation · Example',
+      recordLabel: 'Appointment registered',
+      conversation: [
+        { role: 'patient', text: 'Hi, I need to book an appointment with a general practitioner' },
+        { role: 'assistant', text: 'Hi! We have appointments available this week with Dr. Martinez. Would Wednesday at 9:00 AM or Friday at 5:00 PM work better for you?' },
+        { role: 'patient', text: 'Friday at 5:00 PM works for me' },
+        { role: 'assistant', text: 'Perfect, you\'re booked for Friday at 5:00 PM with Dr. Martinez for a general consultation. I\'ll send you a reminder the day before. Do you have health insurance?' },
+        { role: 'patient', text: 'Yes, I have Blue Cross' },
+        { role: 'assistant', text: 'Great, Blue Cross covers general consultations. Remember to bring your insurance card and a referral if you have one. See you then!' },
+      ],
+      record: {
+        'Patient': 'New patient',
+        'Specialty': 'General medicine',
+        'Doctor': 'Dr. Martinez',
+        'Date': 'Friday 5:00 PM',
+        'Insurance': 'Blue Cross',
+        'Reminder': 'Scheduled',
+        'Status': 'Confirmed',
+      },
+    },
+    benefits: {
+      title: 'Results our clients see',
+      items: [
+        { metric: '80%', label: 'Fewer unanswered messages' },
+        { metric: '24/7', label: 'Available around the clock' },
+        { metric: '3x', label: 'More appointments booked per week' },
+      ],
+    },
+    close: {
+      title: 'Want your clinic to handle inquiries and book appointments automatically?',
+      subtitle: 'Tell us how your clinic works today and we\'ll show you how an AI agent can help you serve patients better without adding staff.',
+      cta: 'Request a free demo',
+      interest: 'AI agent for medical clinic',
     },
   },
   cars: {

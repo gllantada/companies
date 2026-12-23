@@ -5,20 +5,28 @@ declare global {
   }
 }
 
+const ADS_LEAD_FORM = 'AW-18595853330/s273CO6DssEdEJLomKNF'
+const ADS_WHATSAPP = 'AW-18595853330/QLNFCLDYmdIdEJLomKNF'
+
+export type WhatsAppClickSource = 'boton_flotante' | 'burbuja' | 'demos_cta'
+
 /**
- * Conversión "Clic a WhatsApp" de Google Ads, con formato 'AW-18595853330/<etiqueta>'.
- * Queda en null hasta crear la acción de conversión en Google Ads: mientras tanto
- * solo se envía el evento de GA4 y el de Meta.
+ * Conversión "Formulario de contacto - Lead".
+ * Llamar una sola vez tras respuesta exitosa del servidor.
+ * La protección contra doble disparo queda en el componente (estado sending/sent).
  */
-const GOOGLE_ADS_WHATSAPP_SEND_TO: string | null = 'AW-18595853330/QLNFCLDYmdIdEJLomKNF'
+export function trackLeadForm(interest: string): void {
+  window.fbq?.('track', 'Lead')
+  window.gtag?.('event', 'conversion', { send_to: ADS_LEAD_FORM })
+  window.gtag?.('event', 'generate_lead', {
+    event_category: 'contact',
+    event_label: interest,
+  })
+}
 
-export type WhatsAppClickSource = 'boton_flotante' | 'burbuja'
-
-/** Avisa a Meta y a Google que alguien tocó un botón para escribir por WhatsApp. */
+/** Conversión "Clic a WhatsApp". */
 export function trackWhatsAppClick(source: WhatsAppClickSource): void {
   window.fbq?.('track', 'Contact', { content_name: 'WhatsApp', content_category: source })
   window.gtag?.('event', 'whatsapp_click', { source })
-  if (GOOGLE_ADS_WHATSAPP_SEND_TO) {
-    window.gtag?.('event', 'conversion', { send_to: GOOGLE_ADS_WHATSAPP_SEND_TO })
-  }
+  window.gtag?.('event', 'conversion', { send_to: ADS_WHATSAPP })
 }

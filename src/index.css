@@ -200,6 +200,112 @@ body {
   }
 }
 
+/* ===== DEMOS PAGE ===== */
+
+.demo-page {
+  overflow-x: clip;
+}
+
+.demo-display {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--color-foreground);
+  overflow-wrap: break-word;
+  min-width: 0;
+  max-width: 20ch;
+}
+
+.demo-panel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-card);
+  transition-property: border-color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+  text-decoration: none;
+  color: inherit;
+  min-height: 340px;
+}
+
+.demo-panel:hover {
+  border-color: var(--color-foreground);
+  box-shadow: 0 8px 24px -8px oklch(20% 0.01 60 / 0.12);
+}
+
+.demo-panel:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.demo-bubble {
+  max-width: 85%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  border-radius: 0.625rem;
+}
+
+.demo-bubble--user {
+  background: var(--color-foreground);
+  color: var(--color-background);
+  border-bottom-right-radius: 0.25rem;
+}
+
+.demo-bubble--bot {
+  background: var(--color-muted);
+  color: var(--color-foreground);
+  border-bottom-left-radius: 0.25rem;
+}
+
+.demo-band-ink {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.demo-btn-on-ink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border: 1px solid var(--color-background);
+  border-radius: 0.5rem;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font: 600 0.875rem/1 var(--font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  flex-shrink: 0;
+}
+
+.demo-btn-on-ink:hover {
+  background: transparent;
+  color: var(--color-background);
+}
+
+.demo-btn-on-ink:active {
+  transform: translateY(1px);
+}
+
+.demo-btn-on-ink:focus-visible {
+  outline: 2px solid var(--color-background);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .demo-panel {
+    border-radius: 1rem;
+  }
+}
+
 /* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

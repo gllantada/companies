@@ -1,12 +1,6 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-
-declare global {
-  interface Window {
-    fbq?: (...args: unknown[]) => void
-    gtag?: (...args: unknown[]) => void
-  }
-}
+import { trackLeadForm } from '../lib/tracking'
 
 export function WhoAndContact() {
   const { t } = useTranslation()
@@ -74,11 +68,14 @@ function ContactForm() {
   const interests = t('contact.interests', { returnObjects: true }) as string[]
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [interest, setInterest] = useState('')
+  const submittingRef = useRef(false)
 
   const isDiagnosis = interest === DIAGNOSIS_KEY_ES || interest === DIAGNOSIS_KEY_EN
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (submittingRef.current) return
+    submittingRef.current = true
     setStatus('sending')
 
     const form = e.currentTarget
@@ -100,17 +97,11 @@ function ContactForm() {
 
       if (!res.ok) throw new Error('Failed to send')
 
-      window.fbq?.('track', 'Lead')
-      window.gtag?.('event', 'conversion', {
-        send_to: 'AW-18595853330/s273CO6DssEdEJLomKNF',
-      })
-      window.gtag?.('event', 'generate_lead', {
-        event_category: 'contact',
-        event_label: formData.get('interest'),
-      })
+      trackLeadForm(formData.get('interest') as string)
 
       setStatus('sent')
     } catch {
+      submittingRef.current = false
       setStatus('error')
     }
   }
